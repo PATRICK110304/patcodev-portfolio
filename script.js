@@ -295,6 +295,20 @@
       alt: "Aperçu du site du Groupe Scolaire Madeleine-Daniélou",
       seed: "madeleine",
       url: "https://madeleinedanielou.vercel.app/"
+    },
+    {
+      frame: "05A",
+      title: "BEZOK BTP SARL",
+      kind: "Web · BTP",
+      role: "Développeur full-stack",
+      client: "BEZOK BTP",
+      year: "2026",
+      tags: ["Next.js 16", "TypeScript", "Supabase", "PostgreSQL", "Zod"],
+      shot: "public/bezok-shot.webp",
+      thumb: "public/bezok-thumb.webp",
+      alt: "Aperçu du site BEZOK BTP SARL",
+      seed: "bezok",
+      url: "https://bezok-btp.vercel.app/"
     }
   ];
 
