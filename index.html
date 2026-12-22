@@ -4,7 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PatrickDev — Développeur d’Applications à Abidjan</title>
-  <meta name="description" content="Portfolio de N'Dri Kouakou Patrick Angelin (PatrickDev), développeur front-end à Abidjan. Interfaces web modernes, responsive et accessibles. BTS IDA · Pigier Côte d'Ivoire.">
+  <meta name="description" content="Portfolio de N'Dri Kouakou Patrick Angelin (PatrickDev), développeur d'applications web et mobiles à Abidjan. Sites vitrines, applications React et back-offices. BTS IDA · Pigier Côte d'Ivoire.">
+  <meta name="author" content="N'Dri Kouakou Patrick Angelin">
+  <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#171311">
   <script>
     (function () {
@@ -20,27 +22,71 @@
   </script>
   <link rel="icon" href="public/favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://patrickdev-portfolio.vercel.app/">
+  <meta property="og:site_name" content="PatrickDev">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:url" content="https://patrickdev-portfolio.vercel.app/">
   <meta property="og:title" content="PatrickDev — Développeur d’Applications à Abidjan">
-  <meta property="og:description" content="Portfolio de N'Dri Kouakou Patrick Angelin (PatrickDev), développeur front-end à Abidjan. Interfaces web modernes, responsives et accessibles.">
+  <meta property="og:description" content="Portfolio de N'Dri Kouakou Patrick Angelin (PatrickDev), développeur d'applications web et mobiles à Abidjan. Sites vitrines, applications React et back-offices.">
   <meta property="og:image" content="https://patrickdev-portfolio.vercel.app/public/og-cover.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Portfolio de PatrickDev, développeur front-end à Abidjan">
+  <meta property="og:image:alt" content="Portfolio de PatrickDev, développeur d’applications web et mobiles à Abidjan">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="PatrickDev — Développeur d’Applications à Abidjan">
-  <meta name="twitter:description" content="Interfaces web modernes, responsives et accessibles. Portfolio de N'Dri Kouakou Patrick Angelin.">
+  <meta name="twitter:description" content="Sites vitrines, applications web et mobiles, back-offices. Portfolio de N'Dri Kouakou Patrick Angelin.">
   <meta name="twitter:image" content="https://patrickdev-portfolio.vercel.app/public/og-cover.jpg">
+  <meta name="twitter:image:alt" content="Portfolio de PatrickDev, développeur d’applications web et mobiles à Abidjan">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&family=Chivo+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://patrickdev-portfolio.vercel.app/#person",
+          "name": "N'Dri Kouakou Patrick Angelin",
+          "alternateName": "PatrickDev",
+          "url": "https://patrickdev-portfolio.vercel.app/",
+          "image": "https://patrickdev-portfolio.vercel.app/public/moi.png",
+          "jobTitle": "Développeur d'applications web et mobiles",
+          "email": "mailto:patrickndri120@gmail.com",
+          "telephone": "+2250500183920",
+          "address": { "@type": "PostalAddress", "addressLocality": "Abidjan", "addressCountry": "CI" },
+          "alumniOf": { "@type": "CollegeOrUniversity", "name": "Pigier Côte d'Ivoire" },
+          "knowsAbout": ["HTML", "CSS", "JavaScript", "React", "Next.js", "Supabase", "PostgreSQL", "TypeScript"],
+          "sameAs": [
+            "https://github.com/PATRICK110304",
+            "https://www.linkedin.com/in/n-dri-patrick-2b107b2aa/"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://patrickdev-portfolio.vercel.app/#website",
+          "url": "https://patrickdev-portfolio.vercel.app/",
+          "name": "PatrickDev — Portfolio",
+          "inLanguage": "fr-FR",
+          "author": { "@id": "https://patrickdev-portfolio.vercel.app/#person" }
+        }
+      ]
+    }
+  </script>
+  <noscript>
+    <style>
+      .loader { display: none !important; }
+      .mv-rev, .hero-copy .lead, .hero-copy .role, .hero-cta, .hero-meta, .hero-status { opacity: 1 !important; translate: 0 0 !important; }
+      .mask-w i, .hero-name .mask span { translate: 0 0 !important; opacity: 1 !important; }
+    </style>
+  </noscript>
 </head>
 <body>
 
-  <div class="loader" id="loader" role="button" aria-label="Ignorer l'intro">
+  <a class="skip-link" href="#top">Aller au contenu</a>
+
+  <div class="loader" id="loader" role="button" tabindex="0" aria-label="Ignorer l'intro">
     <div class="sprockets l"></div>
     <div class="sprockets r"></div>
     <div class="dial">
@@ -66,7 +112,7 @@
         <a href="#contact">Contact</a>
       </nav>
       <span class="a-dot"><span class="pulse"></span>Disponible pour un stage de 3 mois</span>
-      <a class="head-cta magnet" href="#contact">Engage-moi <span class="arr">↗</span></a>
+      <a class="head-cta magnet" href="#contact">Engage-moi <span class="arr" aria-hidden="true">↗</span></a>
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="Passer en mode nuit" aria-pressed="false" title="Passer en mode nuit">
         <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.3 4.3l1.6 1.6M18.1 18.1l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.3 19.7l1.6-1.6M18.1 5.9l1.6-1.6"/></svg>
         <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 14.4A8.4 8.4 0 0 1 9.6 3.8 8.6 8.6 0 1 0 20.2 14.4Z"/></svg>
@@ -83,17 +129,17 @@
 
       <div class="hero-copy">
         <h1 class="role">Développeur<br>d’Applications</h1>
-        <p class="lead">Étudiant en 3e année à Pigier Côte d'Ivoire, je conçois des interfaces web modernes, responsives et accessibles. BTS IDA obtenu en 2025.</p>
+        <p class="lead">Étudiant en 3e année à Pigier Côte d'Ivoire, je conçois des sites et des applications web modernes, responsives et accessibles. BTS IDA obtenu en 2025.</p>
         <div class="hero-cta">
           <a class="btn solid magnet" href="#work">
             <span class="fill"></span>
             <span class="roll"><span>Regarde mon travail</span><span>Regarde mon travail</span></span>
-            <span class="arrow mono">↗</span>
+            <span class="arrow mono" aria-hidden="true">↗</span>
           </a>
           <a class="btn glass magnet" href="public/CV_N%27dri_kouakou_patrick_angelin.pdf" download>
             <span class="fill"></span>
             <span class="roll"><span>Télécharger le CV</span><span>Télécharger le CV</span></span>
-            <span class="arrow mono">↓</span>
+            <span class="arrow mono" aria-hidden="true">↓</span>
           </a>
         </div>
         <div class="hero-status">
@@ -118,9 +164,9 @@
       <div class="hero-bottom mono">
         <span class="hint">☂ Déplace la lumière · clique pour changer le décor</span>
         <div class="backdrops" role="group" aria-label="Couleur du décor">
-          <button class="swatch" data-backdrop="#e6ded1" data-n1="#141210" data-n2="#ff5b2e" aria-pressed="true" style="--c:#e6ded1" title="Beige"></button>
-          <button class="swatch" data-backdrop="#ff5a3c" data-n1="#f1ece4" data-n2="#141210" aria-pressed="false" style="--c:#ff5a3c" title="Rouge-orange"></button>
-          <button class="swatch" data-backdrop="#171311" data-n1="#f1ece4" data-n2="#ff5a3c" data-invert="1" aria-pressed="false" style="--c:#171311" title="Noir"></button>
+          <button class="swatch" type="button" data-backdrop="#e6ded1" data-n1="#141210" data-n2="#ff5b2e" aria-pressed="true" aria-label="Décor beige" style="--c:#e6ded1" title="Beige"></button>
+          <button class="swatch" type="button" data-backdrop="#ff5a3c" data-n1="#f1ece4" data-n2="#141210" aria-pressed="false" aria-label="Décor rouge-orange" style="--c:#ff5a3c" title="Rouge-orange"></button>
+          <button class="swatch" type="button" data-backdrop="#171311" data-n1="#f1ece4" data-n2="#ff5a3c" data-invert="1" aria-pressed="false" aria-label="Décor noir" style="--c:#171311" title="Noir"></button>
         </div>
       </div>
     </section>
@@ -137,8 +183,8 @@
           </div>
           <p style="margin-top:26px;max-width:52ch;color:var(--mute)">Étudiant en 3e année à Pigier Côte d'Ivoire, titulaire d'un BTS IDA depuis août 2025. J'ai découvert le développement web et mobile lors de mon stage chez LAHA Communication. Aujourd'hui, je cherche un stage de 3 mois pour valider ma licence.</p>
           <div class="intro-cta">
-            <a class="btn solid magnet" href="#resume"><span class="fill"></span><span class="roll"><span>Mon parcours</span><span>Mon parcours</span></span><span class="arrow mono">↗</span></a>
-            <a class="btn ghost magnet" href="public/CV_N%27dri_kouakou_patrick_angelin.pdf" download><span class="fill"></span><span class="roll"><span>Télécharger le CV</span><span>Télécharger le CV</span></span><span class="arrow mono">↓</span></a>
+            <a class="btn solid magnet" href="#resume"><span class="fill"></span><span class="roll"><span>Mon parcours</span><span>Mon parcours</span></span><span class="arrow mono" aria-hidden="true">↗</span></a>
+            <a class="btn ghost magnet" href="public/CV_N%27dri_kouakou_patrick_angelin.pdf" download><span class="fill"></span><span class="roll"><span>Télécharger le CV</span><span>Télécharger le CV</span></span><span class="arrow mono" aria-hidden="true">↓</span></a>
           </div>
         </div>
           <figure class="ob mv-rev" id="obBox" style="--d:.2s">
@@ -149,10 +195,10 @@
               <div class="ob-ring ob-rev" id="obRingD" data-spin="95"></div>
               <div class="ob-ring" id="obRingE" data-spin="55"></div>
 
-              <div class="ob-photo"><img src="public/moi.png" alt="Portrait de PatrickDev" loading="lazy"></div>
+              <div class="ob-photo"><img src="public/moi.png" alt="Portrait de PatrickDev" loading="lazy" decoding="async" width="440" height="567"></div>
 
               <div class="ob-chip ob-tl"><i class="ob-cd"></i><div><span class="ob-lbl">Années d'études</span><strong>3</strong></div></div>
-              <div class="ob-chip ob-r"><i class="ob-cd ob-violet"></i><div><span class="ob-lbl">Projets</span><strong>5</strong></div></div>
+              <div class="ob-chip ob-r"><i class="ob-cd ob-violet"></i><div><span class="ob-lbl">Projets</span><strong id="projCount">7</strong></div></div>
               <div class="ob-chip ob-b"><i class="ob-cd"></i><span class="ob-lbl">Statut</span><i class="ob-cd ob-white"></i><strong>dispo pour un stage</strong></div>
             </div>
             <figcaption class="ob-cap"><span>Écran 01 · Portrait</span><span>PatrickDev · 2026</span></figcaption>
@@ -279,7 +325,7 @@
         <div class="sec-head">
           <div>
             <span class="eyebrow mv-rev">Cadre 02 — Œuvre</span>
-            <h2 data-words data-accent="2" style="margin-top:26px">Je suis fier de.</h2>
+            <h2 data-words data-accent="5" style="margin-top:26px">Le travail dont je suis fier.</h2>
           </div>
           <div class="mira mv-rev"><span class="mono" style="text-transform:none">Planche-contact · Roll 07 · PD 400TX</span></div>
         </div>
@@ -290,10 +336,10 @@
             <div class="work-title-row">
               <span class="tagline">Châssis <span id="frameTag">01A</span> · <span id="frameKind">Web · Commercial</span></span>
               <a class="work-link" id="workLink" href="https://northline-commercial-umber.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir le site Northline Commercial dans un nouvel onglet">Voir le site <span class="arrow mono" aria-hidden="true">↗</span></a>
-              <div class="counter" id="sheetNum" aria-label="Projet sélectionné">01<span class="counter-o"> / 05</span></div>
+              <div class="counter" id="sheetNum" aria-label="Projet sélectionné" aria-live="polite">01<span class="counter-o"> / 07</span></div>
             </div>
-            <div class="work-shot" id="workShot" role="button" aria-label="Agrandir l'image du projet" tabindex="0">
-              <img id="shotImg" src="public/northline-shot.webp" alt="Aperçu du site Northline Commercial" onerror="this.onerror=null;this.src='https://picsum.photos/seed/northline/1600/900.jpg?grayscale'">
+            <div class="work-shot" id="workShot" role="button" aria-haspopup="dialog" aria-label="Agrandir l'aperçu du projet" tabindex="0">
+              <img id="shotImg" src="public/northline-shot.webp" alt="Aperçu du site Northline Commercial" decoding="async" onerror="this.onerror=null;this.src='public/fallback.svg'">
               <span class="frame-tag">Châssis <span id="tagInside">01A</span></span>
               <span class="zoom-tag">Clique pour agrandir</span>
               <span class="work-send mono">↗</span>
@@ -309,15 +355,15 @@
 
         <div class="proj-grid">
           <div class="proj-cell mv-rev">
-            <a class="proj-card" href="https://zerorang.online/" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir le projet ZeroRang dans un nouvel onglet">
+            <a class="proj-card" href="https://zerorang.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir le projet ZeroRang dans un nouvel onglet">
               <div class="proj-shot">
-                <img src="public/zerorang-shot.webp" alt="Aperçu du site ZeroRang" loading="lazy">
-                <span class="proj-stack"><span class="proj-stack-k">Stack</span><span class="proj-stack-v">React</span></span>
+                <img src="public/zerorang-shot.webp" alt="Aperçu du site ZeroRang" loading="lazy" decoding="async">
+                <span class="proj-stack"><span class="proj-stack-k">Stack</span><span class="proj-stack-v">React · Supabase</span></span>
               </div>
               <div class="proj-body">
                 <span class="proj-meta">Web · Application · 2026</span>
                 <h3>ZeroRang</h3>
-                <p>Application web (PWA) d'inscription scolaire à Abidjan.</p>
+                <p>Application web d'inscription et de suivi de scolarité : dossier en ligne côté parents, traitement des inscriptions côté école, paiements et suivi public du dossier.</p>
                 <span class="proj-demo">Voir le site <span class="arrow mono" aria-hidden="true">↗</span></span>
               </div>
             </a>
@@ -325,7 +371,7 @@
           <div class="proj-cell mv-rev" style="--d:.08s">
             <a class="proj-card" href="https://northline-commercial-umber.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir le projet Northline Commercial dans un nouvel onglet">
               <div class="proj-shot">
-                <img src="public/northline-shot.webp" alt="Aperçu du site Northline Commercial" loading="lazy">
+                <img src="public/northline-shot.webp" alt="Aperçu du site Northline Commercial" loading="lazy" decoding="async">
                 <span class="proj-stack"><span class="proj-stack-k">Stack</span><span class="proj-stack-v">React · Tailwind</span></span>
               </div>
               <div class="proj-body">
@@ -339,7 +385,7 @@
           <div class="proj-cell mv-rev" style="--d:.16s">
             <a class="proj-card" href="https://farandoleci.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir le site du Groupe Scolaire Farandole dans un nouvel onglet">
               <div class="proj-shot">
-                <img src="public/farandole-shot.webp" alt="Aperçu du site du Groupe Scolaire Farandole" loading="lazy">
+                <img src="public/farandole-shot.webp" alt="Aperçu du site du Groupe Scolaire Farandole" loading="lazy" decoding="async">
                 <span class="proj-stack"><span class="proj-stack-k">Stack</span><span class="proj-stack-v">Next.js · Prisma</span></span>
               </div>
               <div class="proj-body">
@@ -353,7 +399,7 @@
           <div class="proj-cell mv-rev" style="--d:.24s">
             <a class="proj-card" href="https://madeleinedanielou.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir le site du Groupe Scolaire Madeleine-Daniélou dans un nouvel onglet">
               <div class="proj-shot">
-                <img src="public/madeleine-shot.webp" alt="Aperçu du site du Groupe Scolaire Madeleine-Daniélou" loading="lazy">
+                <img src="public/madeleine-shot.webp" alt="Aperçu du site du Groupe Scolaire Madeleine-Daniélou" loading="lazy" decoding="async">
                 <span class="proj-stack"><span class="proj-stack-k">Stack</span><span class="proj-stack-v">React · Supabase</span></span>
               </div>
               <div class="proj-body">
@@ -367,20 +413,48 @@
           <div class="proj-cell mv-rev" style="--d:.32s">
             <a class="proj-card" href="https://bezok-btp.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir le site BEZOK BTP dans un nouvel onglet">
               <div class="proj-shot">
-                <img src="public/bezok-shot.webp" alt="Aperçu du site BEZOK BTP SARL" loading="lazy">
+                <img src="public/bezok-shot.webp" alt="Aperçu du site BEZOK BTP SARL" loading="lazy" decoding="async">
                 <span class="proj-stack"><span class="proj-stack-k">Stack</span><span class="proj-stack-v">Next.js · Supabase</span></span>
               </div>
               <div class="proj-body">
                 <span class="proj-meta">Vitrine + back-office · 2026</span>
                 <h3>BEZOK BTP SARL</h3>
-                <p>Refonte du site d'une entreprise de BTP à Abidjan : vitrine, devis en 4 étapes et administration sécurisée. PostgreSQL avec RLS, authentification, journal des connexions, Turnstile et déploiement Vercel.</p>
+                <p>Refonte du site d'une entreprise de BTP à Abidjan : vitrine, demande de devis guidée et administration sécurisée. PostgreSQL avec RLS, authentification, journal des connexions, Turnstile et déploiement Vercel.</p>
+                <span class="proj-demo">Voir le site <span class="arrow mono" aria-hidden="true">↗</span></span>
+              </div>
+            </a>
+          </div>
+          <div class="proj-cell mv-rev" style="--d:.4s">
+            <a class="proj-card" href="https://impactctrl.com/" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir le site IPC Impact CTRL dans un nouvel onglet">
+              <div class="proj-shot">
+                <img src="public/ipc-impact-shot.webp" alt="Aperçu du site IPC Impact CTRL, agence de marketing digital à Abidjan" loading="lazy" decoding="async">
+                <span class="proj-stack"><span class="proj-stack-k">Stack</span><span class="proj-stack-v">HTML · CSS · JS</span></span>
+              </div>
+              <div class="proj-body">
+                <span class="proj-meta">Site vitrine · Agence digitale · 2026</span>
+                <h3>IPC Impact CTRL</h3>
+                <p>Site vitrine de l'agence de marketing digital IPC Impact CTRL : sept expertises, pages services, cahier des charges en ligne et administration des contenus. Déployé sur impactctrl.com.</p>
+                <span class="proj-demo">Voir le site <span class="arrow mono" aria-hidden="true">↗</span></span>
+              </div>
+            </a>
+          </div>
+          <div class="proj-cell mv-rev" style="--d:.48s">
+            <a class="proj-card" href="https://app.impactctrl.com/" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir l'espace apprenant IPC Impact CTRL dans un nouvel onglet">
+              <div class="proj-shot">
+                <img src="public/ipc-espace-shot.webp" alt="Aperçu de l'espace apprenant IPC Impact CTRL" loading="lazy" decoding="async">
+                <span class="proj-stack"><span class="proj-stack-k">Stack</span><span class="proj-stack-v">React 19 · Supabase</span></span>
+              </div>
+              <div class="proj-body">
+                <span class="proj-meta">Application web · PWA · 2026</span>
+                <h3>IPC Espace apprenant</h3>
+                <p>Application web installable (PWA) pour les apprenants d'IPC : parcours, étapes, dépôt de livrables et échanges, avec espace d'administration et suivi de progression.</p>
                 <span class="proj-demo">Voir le site <span class="arrow mono" aria-hidden="true">↗</span></span>
               </div>
             </a>
           </div>
         </div>
 
-        <div class="intro-cta"><a class="btn ghost magnet" href="https://github.com/PATRICK110304" target="_blank" rel="noopener noreferrer"><span class="fill"></span><span class="roll"><span>Voir mon GitHub</span><span>Voir mon GitHub</span></span><span class="arrow mono">↗</span></a></div>
+        <div class="intro-cta"><a class="btn ghost magnet" href="https://github.com/PATRICK110304" target="_blank" rel="noopener noreferrer"><span class="fill"></span><span class="roll"><span>Voir mon GitHub</span><span>Voir mon GitHub</span></span><span class="arrow mono" aria-hidden="true">↗</span></a></div>
       </div>
     </section>
 
@@ -391,13 +465,13 @@
             <span class="eyebrow mv-rev">Cadre 03 — Services</span>
             <h2 data-words data-accent="2" style="margin-top:26px">Ce que je peux faire pour toi.</h2>
           </div>
-          <div class="mira mv-rev"><span class="counter">04<span class="counter-o"> / 05</span></span><span class="mono" style="text-transform:none">Front-end · Web · Mobile · UI</span></div>
+          <div class="mira mv-rev"><span class="counter">04<span class="counter-o"> / 04</span></span><span class="mono" style="text-transform:none">Front-end · Web · Mobile · UI</span></div>
         </div>
         <div class="gels">
           <div class="gel mv-rev"><span class="ggel-num mono" style="color:var(--ink)"><span>01</span><span>5 livrables</span></span><h3>Développement front-end</h3><p>Des pages HTML, CSS et JavaScript propres, rapides et responsives, prêtes pour la production.</p><div class="pills"><span class="pill">HTML</span><span class="pill">CSS</span><span class="pill">JavaScript</span><span class="pill">Responsive</span><span class="pill">SEO de base</span></div></div>
           <div class="gel mv-rev" style="--d:.06s"><span class="ggel-num mono" style="color:var(--ink)"><span>02</span><span>5 livrables</span></span><h3>Intégration d'interface</h3><p>Tes maquettes Figma transformées en interfaces fidèles, accessibles et animées.</p><div class="pills"><span class="pill">Figma → UI</span><span class="pill">Composants</span><span class="pill">Animations</span><span class="pill">Accessibilité</span><span class="pill">API fetch</span></div></div>
           <div class="gel mv-rev" style="--d:.12s"><span class="ggel-num mono" style="color:var(--ink)"><span>03</span><span>5 livrables</span></span><h3>Sites vitrines</h3><p>Des sites de présentation légers, faciles à maintenir et pensés d'abord pour le mobile.</p><div class="pills"><span class="pill">Vitrine</span><span class="pill">Formulaire</span><span class="pill">Hébergement</span><span class="pill">SEO</span><span class="pill">Suivi</span></div></div>
-          <div class="gel mv-rev" style="--d:.18s"><span class="ggel-num mono" style="color:var(--ink)"><span>04</span><span>5 livrables</span></span><h3>Applications mobiles</h3><p>Des prototypes et interfaces mobiles, du premier écran jusqu'à l'intégration finale.</p><div class="pills"><span class="pill">Mobile</span><span class="pill">Prototype</span><span class="pill">UI</span><span class="pill">Figma</span><span class="pill">Intégration</span></div></div>
+          <div class="gel mv-rev" style="--d:.18s"><span class="ggel-num mono" style="color:var(--ink)"><span>04</span><span>5 livrables</span></span><h3>Applications web &amp; mobiles</h3><p>Des applications installables (PWA) et des prototypes mobiles, de l'interface jusqu'à l'API et l'hébergement.</p><div class="pills"><span class="pill">PWA</span><span class="pill">React</span><span class="pill">Supabase</span><span class="pill">Mobile</span><span class="pill">UI</span></div></div>
         </div>
       </div>
     </section>
@@ -409,7 +483,7 @@
             <span class="eyebrow mv-rev">Cadre 04 — Méthode</span>
             <h2 data-words data-accent="2" style="margin-top:26px">Un projet, quatre étapes qui comptent.</h2>
           </div>
-          <div class="mira mv-rev"><span class="counter">04<span class="counter-o"> / 05</span></span><span class="mono" style="text-transform:none">Les horaires bougent. La revue du vendredi non.</span></div>
+          <div class="mira mv-rev"><span class="counter">04<span class="counter-o"> / 04</span></span><span class="mono" style="text-transform:none">Les horaires bougent. La revue du vendredi non.</span></div>
         </div>
         <div class="callsheet mv-rev">
           <div class="callsheet-head">
@@ -440,8 +514,8 @@
             <div class="tag-list"><span class="stick">Figma 01</span><span class="stick">Photoshop 02</span><span class="stick">Canva 03</span><span class="stick">Balsamiq 04</span><span class="stick">Notion 05</span></div>
           </div>
           <div class="tool-col mv-rev" style="--d:.08s">
-            <div class="head"><span class="mono" style="color:var(--fg)">Code</span><span class="mono">07 outils</span></div>
-            <div class="tag-list"><span class="stick">HTML 01</span><span class="stick">CSS 02</span><span class="stick">JavaScript 03</span><span class="stick">React 04</span><span class="stick">Git 05</span><span class="stick">GitHub 06</span><span class="stick">VS Code 07</span></div>
+            <div class="head"><span class="mono" style="color:var(--fg)">Code</span><span class="mono">09 outils</span></div>
+            <div class="tag-list"><span class="stick">HTML 01</span><span class="stick">CSS 02</span><span class="stick">JavaScript 03</span><span class="stick">React 04</span><span class="stick">Next.js 05</span><span class="stick">Supabase 06</span><span class="stick">Git 07</span><span class="stick">GitHub 08</span><span class="stick">VS Code 09</span></div>
           </div>
         </div>
       </div>
@@ -463,8 +537,8 @@
           <div class="credit-row mv-rev" style="--d:.15s"><div><span class="role">Recherche de stage — 3 mois</span><span class="who">Validation de la licence · Disponible à Abidjan</span></div><span class="span">2026</span></div>
         </div>
         <div class="intro-cta">
-          <a class="btn solid magnet" href="public/CV_N%27dri_kouakou_patrick_angelin.pdf" download><span class="fill"></span><span class="roll"><span>Télécharger le CV</span><span>Télécharger le CV</span></span><span class="arrow mono">↓</span></a>
-          <a class="btn ghost magnet" href="https://www.linkedin.com/in/n-dri-patrick-2b107b2aa/" target="_blank" rel="noopener noreferrer"><span class="fill"></span><span class="roll"><span>Profil LinkedIn</span><span>Profil LinkedIn</span></span><span class="arrow mono">↗</span></a>
+          <a class="btn solid magnet" href="public/CV_N%27dri_kouakou_patrick_angelin.pdf" download><span class="fill"></span><span class="roll"><span>Télécharger le CV</span><span>Télécharger le CV</span></span><span class="arrow mono" aria-hidden="true">↓</span></a>
+          <a class="btn ghost magnet" href="https://www.linkedin.com/in/n-dri-patrick-2b107b2aa/" target="_blank" rel="noopener noreferrer"><span class="fill"></span><span class="roll"><span>Profil LinkedIn</span><span>Profil LinkedIn</span></span><span class="arrow mono" aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
@@ -480,9 +554,9 @@
         </div>
         <div class="lab-list">
           <div class="lab-row mv-rev"><span class="n">01</span><span class="title">Portfolio PatrickDev</span><span class="kind">Projet personnel · 2026</span><span class="stack">HTML · CSS · JS</span></div>
-          <div class="lab-row mv-rev"><span class="n">02</span><span class="title">Application météo</span><span class="kind">Side project · 2026</span><span class="stack">JavaScript · API</span></div>
-          <div class="lab-row mv-rev"><span class="n">03</span><span class="title">Composants d'interface</span><span class="kind">Expérience · 2025</span><span class="stack">React</span></div>
-          <div class="lab-row mv-rev"><span class="n">04</span><span class="title">Maquette d'application mobile</span><span class="kind">Prototype · 2025</span><span class="stack">Figma</span></div>
+          <div class="lab-row mv-rev"><span class="n">02</span><span class="title">VITRINE — boutique 3D</span><span class="kind">Prototype e-commerce · 2026</span><span class="stack">Next.js · Three.js · Prisma</span></div>
+          <div class="lab-row mv-rev"><span class="n">03</span><span class="title">AppGest CI</span><span class="kind">Projet d'équipe · 2026</span><span class="stack">PHP · MySQL · JS</span></div>
+          <div class="lab-row mv-rev"><span class="n">04</span><span class="title">APK-Guard</span><span class="kind">Application Android · 2026</span><span class="stack">Kotlin · Jetpack Compose</span></div>
         </div>
       </div>
     </section>
@@ -492,7 +566,7 @@
         <div>
           <span class="eyebrow mv-rev">Cadre 08 — Contact</span>
           <h2 data-words style="margin-top:22px">Un projet ? Disons « action ».</h2>
-          <p class="lead mv-rev">Tu cherches un développeur front-end pour un stage de 3 mois ou une mission ? Écris-moi — je réponds dans la journée.</p>
+          <p class="lead mv-rev">Tu cherches un développeur web pour un stage de 3 mois ou une mission ? Écris-moi — je réponds dans la journée.</p>
           <div class="email-row mv-rev">
             <a class="email" href="mailto:patrickndri120@gmail.com">patrickndri120@gmail.com</a>
             <button class="copy" data-value="patrickndri120@gmail.com">Copier</button>
@@ -526,13 +600,18 @@
       </div>
       <div class="wrap-foot">
         <h2 data-words>C'est le clap de fin.</h2>
-        <p>Merci d'avoir tout regardé jusqu'ici. Si tu cherches un profil front-end curieux et rigoureux pour un stage de 3 mois, dis bonjour — je lis chaque message.</p>
+        <p>Merci d'avoir tout regardé jusqu'ici. Si tu cherches un profil développeur web curieux et rigoureux pour un stage de 3 mois, dis bonjour — je lis chaque message.</p>
       </div>
       <div class="foot-cols">
         <div class="foot-col">
           <h4>Œuvre</h4>
-          <a href="https://northline-commercial-umber.vercel.app/" target="_blank" rel="noopener noreferrer">Northline Commercial <sup>↗</sup></a><br>
-          <a href="https://zerorang.online/" target="_blank" rel="noopener noreferrer">ZeroRang <sup>↗</sup></a>
+          <a href="https://northline-commercial-umber.vercel.app/" target="_blank" rel="noopener noreferrer">Northline Commercial <sup aria-hidden="true">↗</sup></a><br>
+          <a href="https://zerorang.netlify.app/" target="_blank" rel="noopener noreferrer">ZeroRang <sup aria-hidden="true">↗</sup></a><br>
+          <a href="https://farandoleci.vercel.app/" target="_blank" rel="noopener noreferrer">Groupe Scolaire Farandole <sup aria-hidden="true">↗</sup></a><br>
+          <a href="https://madeleinedanielou.vercel.app/" target="_blank" rel="noopener noreferrer">Madeleine-Daniélou <sup aria-hidden="true">↗</sup></a><br>
+          <a href="https://bezok-btp.vercel.app/" target="_blank" rel="noopener noreferrer">BEZOK BTP <sup aria-hidden="true">↗</sup></a><br>
+          <a href="https://impactctrl.com/" target="_blank" rel="noopener noreferrer">IPC Impact CTRL <sup aria-hidden="true">↗</sup></a><br>
+          <a href="https://app.impactctrl.com/" target="_blank" rel="noopener noreferrer">IPC Espace apprenant <sup aria-hidden="true">↗</sup></a>
         </div>
         <div class="foot-col">
           <h4>Pages</h4>
@@ -543,9 +622,9 @@
         </div>
         <div class="foot-col">
           <h4>Ailleurs</h4>
-          <a href="https://github.com/PATRICK110304" target="_blank" rel="noopener noreferrer">GitHub <sup>↗</sup></a><br>
-          <a href="https://www.linkedin.com/in/n-dri-patrick-2b107b2aa/" target="_blank" rel="noopener noreferrer">LinkedIn <sup>↗</sup></a><br>
-          <a href="https://wa.me/2250500183920" target="_blank" rel="noopener noreferrer">WhatsApp <sup>↗</sup></a><br>
+          <a href="https://github.com/PATRICK110304" target="_blank" rel="noopener noreferrer">GitHub <sup aria-hidden="true">↗</sup></a><br>
+          <a href="https://www.linkedin.com/in/n-dri-patrick-2b107b2aa/" target="_blank" rel="noopener noreferrer">LinkedIn <sup aria-hidden="true">↗</sup></a><br>
+          <a href="https://wa.me/2250500183920" target="_blank" rel="noopener noreferrer">WhatsApp <sup aria-hidden="true">↗</sup></a><br>
           <a href="mailto:patrickndri120@gmail.com">patrickndri120@gmail.com</a>
         </div>
       </div>
@@ -559,8 +638,8 @@
 
   <div class="lens" id="lens" aria-hidden="true"></div>
 
-  <div class="lightbox" id="lightbox" aria-hidden="true">
-    <button class="close" aria-label="Fermer">✕</button>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" aria-hidden="true">
+    <button class="close" type="button" aria-label="Fermer">✕</button>
     <figure>
       <img id="lbImg" src="" alt="">
       <figcaption><span class="ttl" id="lbTitle">—</span><span class="mono" id="lbKind" style="color:var(--stone)">—</span><a class="lb-link" id="lbLink" href="#" target="_blank" rel="noopener noreferrer">Ouvrir le site <span aria-hidden="true">↗</span></a></figcaption>

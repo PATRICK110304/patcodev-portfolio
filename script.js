@@ -1,6 +1,7 @@
 (() => {
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const FALLBACK_IMG = "public/fallback.svg";
   const SHOT = new URLSearchParams(location.search).has("shot");
   if (SHOT) {
     const s = document.createElement("style");
@@ -12,7 +13,12 @@
   const loader = $("#loader");
   const ready = () => document.body.classList.add("ready");
   if (loader) {
-    const seen = SHOT || sessionStorage.getItem("pd-done");
+    let seen = SHOT || matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!seen) {
+      try {
+        seen = sessionStorage.getItem("pd-done");
+      } catch {}
+    }
     const done = () => {
       if (loader.classList.contains("out")) return;
       loader.classList.add("out");
@@ -39,7 +45,9 @@
       loader.addEventListener("click", skip);
       document.addEventListener("keydown", skip);
       setTimeout(done, 3800);
-      sessionStorage.setItem("pd-done", "1");
+      try {
+        sessionStorage.setItem("pd-done", "1");
+      } catch {}
     }
   } else ready();
 
@@ -178,15 +186,28 @@
   if (SHOT) {
     $$(".mv-rev, h2[data-words]").forEach((el) => el.classList.add("in"));
     if (location.hash) setTimeout(() => $(location.hash)?.scrollIntoView({ block: "start" }), 120);
-    setTimeout(() => {
-      const about = $("#about");
-      document.title = `shot scrollY=${Math.round(scrollY)} aboutTop=${about ? Math.round(about.offsetTop) : -1} heroH=${Math.round($("#hero").offsetHeight)} bodyH=${document.body.scrollHeight}`;
-    }, 1500);
+  }
+
+  // --- Lien actif dans la navigation ---
+  const navLinks = $$("#mainNav a[href^='#']");
+  if (navLinks.length) {
+    const bySection = new Map();
+    navLinks.forEach((a) => {
+      const section = document.querySelector(a.getAttribute("href"));
+      if (section) bySection.set(section, a);
+    });
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        navLinks.forEach((a) => a.removeAttribute("aria-current"));
+        bySection.get(e.target)?.setAttribute("aria-current", "true");
+      });
+    }, { rootMargin: "-42% 0px -52% 0px", threshold: 0 });
+    bySection.forEach((_, section) => spy.observe(section));
   }
 
   const hero = $("#hero");
   const heroName = $("#heroName");
-  const heroFig = $(".hero-fig");
   if (hero) {
     hero.addEventListener("pointerenter", () => hero.classList.add("lit"));
     hero.addEventListener("pointerleave", () => hero.classList.remove("lit"));
@@ -194,32 +215,19 @@
       hero.style.setProperty("--mx", e.clientX + "px");
       hero.style.setProperty("--my", e.clientY + "px");
     });
-    let nx = 0;
     if (heroName) {
+      let nx = 0;
+      const applyPar = () => {
+        heroName.style.translate = `calc(-50% + ${nx * -14}px) ${Math.max(0, scrollY) * 0.22}px`;
+      };
       hero.addEventListener("pointermove", (e) => {
         nx = (e.clientX / innerWidth - 0.5) * 2;
         applyPar();
       });
-      const applyPar = () => {
-        heroName.style.translate = `calc(-50% + ${nx * -14}px) ${Math.max(0, scrollY) * 0.22}px`;
-        if (heroFig) heroFig.style.setProperty("--wpy", `${Math.max(0, scrollY) * 0.05}px`);
-      };
       applyPar();
       addEventListener("scroll", applyPar, { passive: true });
     }
   }
-
-  $$(".swatch").forEach((sw) => {
-    sw.addEventListener("click", () => {
-      $$(".swatch").forEach((s) => s.setAttribute("aria-pressed", "false"));
-      sw.setAttribute("aria-pressed", "true");
-      hero.style.setProperty("--bd", sw.dataset.backdrop);
-      if (sw.dataset.n1) hero.style.setProperty("--n1", sw.dataset.n1);
-      if (sw.dataset.n2) hero.style.setProperty("--n2", sw.dataset.n2);
-      hero.classList.toggle("dark", sw.dataset.invert === "1");
-      flash();
-    });
-  });
 
   const lightbox = $("#lightbox");
   function flash() {
@@ -236,6 +244,18 @@
     });
   }
 
+  $$(".swatch").forEach((sw) => {
+    sw.addEventListener("click", () => {
+      $$(".swatch").forEach((s) => s.setAttribute("aria-pressed", "false"));
+      sw.setAttribute("aria-pressed", "true");
+      hero.style.setProperty("--bd", sw.dataset.backdrop);
+      if (sw.dataset.n1) hero.style.setProperty("--n1", sw.dataset.n1);
+      if (sw.dataset.n2) hero.style.setProperty("--n2", sw.dataset.n2);
+      hero.classList.toggle("dark", sw.dataset.invert === "1");
+      flash();
+    });
+  });
+
   const strip = $("#filmstrip");
   const shot = $("#workShot");
   const shotImg = $("#shotImg");
@@ -251,22 +271,20 @@
       shot: "public/northline-shot.webp",
       thumb: "public/northline-thumb.webp",
       alt: "Aperçu du site Northline Commercial",
-      seed: "northline",
       url: "https://northline-commercial-umber.vercel.app/"
     },
     {
       frame: "02A",
       title: "ZeroRang",
       kind: "Web · Application",
-      role: "Front-end",
+      role: "Développeur web",
       client: "ZeroRang",
       year: "2026",
-      tags: ["React", "UI", "API", "Git"],
+      tags: ["React", "Vite", "Supabase", "Netlify"],
       shot: "public/zerorang-shot.webp",
       thumb: "public/zerorang-thumb.webp",
       alt: "Aperçu de l'application ZeroRang",
-      seed: "zerorang",
-      url: "https://zerorang.online/"
+      url: "https://zerorang.netlify.app/"
     },
     {
       frame: "03A",
@@ -279,7 +297,6 @@
       shot: "public/farandole-shot.webp",
       thumb: "public/farandole-thumb.webp",
       alt: "Aperçu du site du Groupe Scolaire Farandole",
-      seed: "farandole",
       url: "https://farandoleci.vercel.app/"
     },
     {
@@ -293,7 +310,6 @@
       shot: "public/madeleine-shot.webp",
       thumb: "public/madeleine-thumb.webp",
       alt: "Aperçu du site du Groupe Scolaire Madeleine-Daniélou",
-      seed: "madeleine",
       url: "https://madeleinedanielou.vercel.app/"
     },
     {
@@ -307,10 +323,41 @@
       shot: "public/bezok-shot.webp",
       thumb: "public/bezok-thumb.webp",
       alt: "Aperçu du site BEZOK BTP SARL",
-      seed: "bezok",
       url: "https://bezok-btp.vercel.app/"
+    },
+    {
+      frame: "06A",
+      title: "IPC Impact CTRL",
+      kind: "Web · Agence digitale",
+      role: "Développeur web",
+      client: "IPC Impact CTRL",
+      year: "2026",
+      tags: ["HTML", "CSS", "JavaScript", "SEO", "Vercel"],
+      shot: "public/ipc-impact-shot.webp",
+      thumb: "public/ipc-impact-thumb.webp",
+      alt: "Aperçu du site IPC Impact CTRL",
+      url: "https://impactctrl.com/"
+    },
+    {
+      frame: "07A",
+      title: "IPC Espace apprenant",
+      kind: "Web · Application PWA",
+      role: "Développeur front-end",
+      client: "IPC Impact CTRL",
+      year: "2026",
+      tags: ["React 19", "TypeScript", "Vite", "Supabase", "PWA"],
+      shot: "public/ipc-espace-shot.webp",
+      thumb: "public/ipc-espace-thumb.webp",
+      alt: "Aperçu de l'espace apprenant IPC Impact CTRL",
+      url: "https://app.impactctrl.com/"
     }
   ];
+
+  const total = String(projects.length).padStart(2, "0");
+  const projCount = $("#projCount");
+  if (projCount) projCount.textContent = String(projects.length);
+  const sheetNum = $("#sheetNum");
+  if (sheetNum) sheetNum.innerHTML = `01<span class="counter-o"> / ${total}</span>`;
 
   let current = -1;
   if (strip && shot && projects.length) {
@@ -318,8 +365,8 @@
       <div class="strip-row${i === 0 ? " active" : ""}" role="button" aria-label="Sélectionner le projet ${p.title}" tabindex="0" data-i="${i}">
         <span class="lbl l">${p.frame}</span>
         <div class="strip-frame">
-          <img src="${p.thumb}" alt="${p.title}" loading="lazy"
-               onerror="this.onerror=null;this.src='https://picsum.photos/seed/${p.seed}/560/700.jpg?grayscale'">
+          <img src="${p.thumb}" alt="${p.title}" loading="lazy" decoding="async"
+               onerror="this.onerror=null;this.src='${FALLBACK_IMG}'">
         </div>
         <span class="lbl r">PD 400TX ${i + 2}</span>
         <svg class="ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
@@ -337,8 +384,17 @@
       current = i;
       const p = projects[i];
       rows.forEach((r, k) => r.classList.toggle("active", k === i));
+      const row = rows[i];
+      if (row) {
+        if (strip.scrollHeight > strip.clientHeight + 2) {
+          strip.scrollTo({ top: Math.max(0, row.offsetTop - (strip.clientHeight - row.offsetHeight) / 2), behavior: "smooth" });
+        }
+        if (strip.scrollWidth > strip.clientWidth + 2) {
+          strip.scrollTo({ left: Math.max(0, row.offsetLeft - (strip.clientWidth - row.offsetWidth) / 2), behavior: "smooth" });
+        }
+      }
       const img = new Image();
-      img.onerror = () => swap(`https://picsum.photos/seed/${p.seed}/1600/900.jpg?grayscale`);
+      img.onerror = () => swap(FALLBACK_IMG);
       img.onload = () => swap(p.shot);
       img.src = p.shot;
       function swap(src) {
@@ -363,33 +419,36 @@
       }
       updateTags(p);
       const counter = $("#sheetNum");
-      counter.innerHTML = `${String(i + 1).padStart(2, "0")}<span class="counter-o"> / ${String(projects.length).padStart(2, "0")}</span>`;
+      counter.innerHTML = `${String(i + 1).padStart(2, "0")}<span class="counter-o"> / ${total}</span>`;
       counter.style.animation = "none";
       requestAnimationFrame(() => {
         counter.style.animation = "mvnum .6s var(--ease-spring)";
       });
     };
-    rows.forEach((r) => {
+    rows.forEach((r, i) => {
       const go = () => select(+r.dataset.i);
       r.addEventListener("click", go);
       r.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
           go();
+        } else if (e.key === "ArrowDown" || e.key === "ArrowRight" || e.key === "ArrowUp" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          const next = (i + (e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : -1) + projects.length) % projects.length;
+          select(next);
+          rows[next].focus();
         }
       });
     });
-    current = -1;
     const style = document.createElement("style");
-    style.textContent = "@keyframes mvnum{0%{translate:0 40%;opacity:.0}100%{translate:0 0;opacity:1}}";
+    style.textContent = "@keyframes mvnum{0%{translate:0 40%;opacity:.2}100%{translate:0 0;opacity:1}}";
     document.head.appendChild(style);
 
     let fallbackTried = false;
     shotImg.addEventListener("error", () => {
       if (fallbackTried) return;
       fallbackTried = true;
-      const p = projects[Math.max(0, current)];
-      shotImg.src = `https://picsum.photos/seed/${p.seed}/1600/900.jpg?grayscale`;
+      shotImg.src = FALLBACK_IMG;
       setTimeout(() => (fallbackTried = false), 800);
     });
   }
@@ -418,35 +477,66 @@
   }
 
   if (shot && lightbox) {
+    const closeBtn = $(".close", lightbox);
+    let lastFocus = null;
+    if ("inert" in lightbox) lightbox.inert = true;
     const openLB = () => {
       const p = projects[Math.max(0, current)];
+      const lbImg = $("#lbImg");
       const probe = new Image();
-      probe.onload = () => $("#lbImg").src = p.shot;
-      probe.onerror = () => $("#lbImg").src = `https://picsum.photos/seed/${p.seed}/1600/900.jpg?grayscale`;
+      probe.onload = () => (lbImg.src = p.shot);
+      probe.onerror = () => (lbImg.src = FALLBACK_IMG);
       probe.src = p.shot;
+      lbImg.alt = p.alt;
       $("#lbTitle").textContent = p.title;
       $("#lbKind").textContent = `${p.kind} · ${p.year}`;
       const lbLink = $("#lbLink");
       if (lbLink) lbLink.href = p.url;
+      lastFocus = document.activeElement;
+      if ("inert" in lightbox) lightbox.inert = false;
       lightbox.classList.add("open");
       lightbox.setAttribute("aria-hidden", "false");
       document.body.style.overflow = "hidden";
+      closeBtn?.focus();
     };
     const closeLB = () => {
+      if (!lightbox.classList.contains("open")) return;
       lightbox.classList.remove("open");
       lightbox.setAttribute("aria-hidden", "true");
+      if ("inert" in lightbox) lightbox.inert = true;
       document.body.style.overflow = "";
+      if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
     };
     shot.addEventListener("click", openLB);
     shot.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") openLB();
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openLB();
+      }
     });
-    $(".close", lightbox).addEventListener("click", closeLB);
+    closeBtn?.addEventListener("click", closeLB);
     lightbox.addEventListener("click", (e) => {
       if (e.target === lightbox) closeLB();
     });
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeLB();
+      if (!lightbox.classList.contains("open")) return;
+      if (e.key === "Escape") {
+        closeLB();
+        return;
+      }
+      if (e.key === "Tab") {
+        const focusable = $$("a[href], button:not([disabled])", lightbox).filter((el) => el.offsetParent !== null);
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     });
   }
 
@@ -539,53 +629,4 @@
   }
 
   $("#totop")?.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
-})();
-
-(function(){
-  const card = document.getElementById('orbitCard');
-  if(!card) return;
-
-  // petit générateur pseudo-aléatoire fixe (les points ne bougent pas au rechargement)
-  let seed = 7;
-  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-
-  function dots(id, n, rMin, rMax, sMin, sMax, color, cyan){
-    const ring = document.getElementById(id);
-    for(let i = 0; i < n; i++){
-      const d = document.createElement('i');
-      d.className = 'orbit-dot' + (cyan ? ' orbit-dot--cyan' : '');
-      d.style.setProperty('--a', (i / n * 360 + rnd() * 6) + 'deg');
-      d.style.setProperty('--r', rMin + rnd() * (rMax - rMin));
-      d.style.setProperty('--s', sMin + rnd() * (sMax - sMin));
-      d.style.setProperty('--c', color);
-      ring.appendChild(d);
-    }
-  }
-  dots('ringGray1', 96, 47,   47.5, .5, .8,  'rgba(255,255,255,.22)');
-  dots('ringGray2', 72, 43,   43.5, .5, .8,  'rgba(255,255,255,.16)');
-  dots('ringCyan1', 12, 40,   47,   1.6, 2.4, '#22d3ee', true);
-  dots('ringCyan2', 10, 41,   46,   1.4, 2.2, '#22d3ee', true);
-
-  const probe = document.createElement('i');
-  probe.className = 'orbit-probe';
-  probe.style.setProperty('--a', '200deg');
-  probe.style.setProperty('--r', '42');
-  document.getElementById('ringProbe').appendChild(probe);
-
-  document.querySelectorAll('.orbit-ring').forEach(r => {
-    r.style.animationDuration = r.dataset.spin + 's';
-  });
-
-  // parallaxe léger au survol
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-    card.addEventListener('mousemove', e => {
-      const b = card.getBoundingClientRect();
-      card.style.setProperty('--px', ((e.clientX - b.left) / b.width - .5).toFixed(3));
-      card.style.setProperty('--py', ((e.clientY - b.top) / b.height - .5).toFixed(3));
-    });
-    card.addEventListener('mouseleave', () => {
-      card.style.setProperty('--px', 0);
-      card.style.setProperty('--py', 0);
-    });
-  }
 })();

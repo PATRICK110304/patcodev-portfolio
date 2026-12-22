@@ -1,6 +1,6 @@
 # Portfolio PatrickDev
 
-Portfolio de **N'Dri Kouakou Patrick Angelin**, développeur front-end à Abidjan.
+Portfolio de **N'Dri Kouakou Patrick Angelin**, développeur d'applications web et mobiles à Abidjan.
 
 - **En ligne :** https://patrickdev-portfolio.vercel.app
 - **GitHub :** https://github.com/PATRICK110304/patcodev-portfolio
@@ -10,10 +10,15 @@ Portfolio de **N'Dri Kouakou Patrick Angelin**, développeur front-end à Abidja
 
 HTML · CSS · JavaScript vanilla · polices Mona Sans et Chivo Mono.
 
-## Projets présentés
+## Projets en ligne présentés
 
-- [ZeroRang](https://zerorang.online/) — application web d'inscription scolaire.
 - [Northline Commercial](https://northline-commercial-umber.vercel.app/) — site vitrine immobilier d'entreprise premium.
+- [ZeroRang](https://zerorang.netlify.app/) — application web d'inscription et de suivi de scolarité.
+- [Groupe Scolaire Farandole](https://farandoleci.vercel.app/) — site institutionnel avec visite virtuelle et inscriptions.
+- [Groupe Scolaire Madeleine-Daniélou](https://madeleinedanielou.vercel.app/) — site vitrine et espace d'administration.
+- [BEZOK BTP SARL](https://bezok-btp.vercel.app/) — vitrine, demande de devis et back-office.
+- [IPC Impact CTRL](https://impactctrl.com/) — site vitrine de l'agence de marketing digital.
+- [IPC Espace apprenant](https://app.impactctrl.com/) — PWA de suivi de parcours et de livrables.
 
 ## Lancer en local
 
@@ -40,6 +45,8 @@ index.html          page principale
 style.css           styles
 script.js           interactions et données projets
 public/             images, CV, favicon, image Open Graph
+robots.txt          directives d'indexation
+sitemap.xml         plan de site
 vercel.json         configuration Vercel
 .vercelignore       fichiers exclus du déploiement
 ```

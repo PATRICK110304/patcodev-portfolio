@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="Aperçu indisponible">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#231d19"/>
+      <stop offset="1" stop-color="#141210"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#g)"/>
+  <g fill="none" stroke="#ff5b2e" stroke-width="3" opacity=".8">
+    <rect x="60" y="60" width="1480" height="780" rx="18"/>
+    <path d="M60 210h1480M60 690h1480"/>
+  </g>
+  <g fill="#ff5b2e">
+    <circle cx="100" cy="135" r="9"/><circle cx="135" cy="135" r="9"/><circle cx="170" cy="135" r="9"/>
+    <circle cx="100" cy="765" r="9"/><circle cx="135" cy="765" r="9"/><circle cx="170" cy="765" r="9"/>
+  </g>
+  <text x="800" y="470" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="120" fill="#f1ece4" letter-spacing="-3">PatrickDev</text>
+  <text x="800" y="530" text-anchor="middle" font-family="monospace" font-size="26" fill="#857b70" letter-spacing="4">APERÇU INDISPONIBLE</text>
+</svg>
