@@ -20,6 +20,19 @@ HTML · CSS · JavaScript vanilla · polices Mona Sans et Chivo Mono.
 - [IPC Impact CTRL](https://impactctrl.com/) — site vitrine de l'agence de marketing digital.
 - [IPC Espace apprenant](https://app.impactctrl.com/) — PWA de suivi de parcours et de livrables.
 
+## Compétences présentées
+
+Logos SVG locaux dans `public/logos/` :
+
+- **Design :** Figma, Photoshop, Illustrator, Canva, Notion.
+- **Langages & frameworks :** HTML5, CSS3, JavaScript, TypeScript, PHP, Kotlin, React, Next.js, Tailwind CSS, MySQL, PostgreSQL.
+- **Outils :** VS Code, Android Studio, IntelliJ IDEA, Git, GitHub, Docker, Supabase, Vercel, Vite, Prisma.
+
+## Le labo
+
+- **AppGest CI** — site vitrine et espace client PHP/MySQL exécuté en local avec Docker, pas encore d'URL publique (capture dans `public/appgest-shot.webp`).
+- Portfolio PatrickDev, VITRINE — boutique 3D, APK-Guard.
+
 ## Lancer en local
 
 ```bash
@@ -44,7 +57,7 @@ git push
 index.html          page principale
 style.css           styles
 script.js           interactions et données projets
-public/             images, CV, favicon, image Open Graph
+public/             images, logos SVG, CV, favicon, image Open Graph
 robots.txt          directives d'indexation
 sitemap.xml         plan de site
 vercel.json         configuration Vercel
