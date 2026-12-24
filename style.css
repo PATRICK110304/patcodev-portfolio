@@ -240,11 +240,11 @@ html[data-mode="night"] .theme-toggle .i-moon { opacity: 1; rotate: 0deg; scale:
 .hero.dark .btn .arrow { border-color: color-mix(in srgb, var(--paper) 25%, transparent); }
 
 .hero-stage { position: relative; grid-area: 1 / 1; display: grid; place-items: end center; min-height: 100svh; }
-.hero-name { position: absolute; bottom: clamp(24px, 5vh, 56px); left: 50%; translate: -50% 0; width: max-content; text-align: center; font-size: clamp(64px, 10.5vw, 210px); font-weight: 900; font-stretch: 125%; letter-spacing: -0.045em; line-height: 0.8; color: color-mix(in srgb, var(--ink) 20%, transparent); z-index: 1; transform-origin: bottom center; pointer-events: none; user-select: none; }
+.hero-name { position: absolute; bottom: clamp(24px, 5vh, 56px); left: 50%; translate: -50% 0; width: max-content; text-align: center; font-size: clamp(64px, 10.5vw, 210px); font-weight: 900; font-stretch: 125%; letter-spacing: -0.045em; line-height: 0.8; color: color-mix(in srgb, var(--ink) 42%, transparent); z-index: 1; transform-origin: bottom center; pointer-events: none; user-select: none; }
 .hero-name .mask { display: inline-block; overflow: clip; vertical-align: bottom; }
 .hero-name .mask span { display: inline-block; translate: 0 108%; }
-.hero-name .mask .p1 { color: color-mix(in srgb, var(--n1, var(--ink)) 28%, transparent); transition: color 0.5s ease; }
-.hero-name .mask .p2 { color: color-mix(in srgb, var(--n2, var(--brass)) 38%, transparent); transition: color 0.5s ease; }
+.hero-name .mask .p1 { color: color-mix(in srgb, var(--n1, var(--ink)) 52%, transparent); transition: color 0.5s ease; }
+.hero-name .mask .p2 { color: color-mix(in srgb, var(--n2, var(--brass)) 62%, transparent); transition: color 0.5s ease; }
 body.ready .hero-name .mask span { animation: rise 1.2s var(--ease-rise) forwards; opacity: 1; }
 .hero-name .mask:nth-child(1) span { animation-delay: 0.3s; }
 .hero-name .mask:nth-child(2) span { animation-delay: 0.42s; }
