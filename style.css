@@ -96,7 +96,7 @@ section.dark { --fg: var(--cloud); --bg: var(--night); --mute: color-mix(in srgb
 .counter { font-family: "Chivo Mono", ui-monospace, monospace; font-size: clamp(44px, 4.4vw, 64px); font-weight: 500; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; color: var(--accent-text, var(--brass)); }
 .counter-o { color: var(--mute, #6b6259); font-size: 0.42em; letter-spacing: 0.06em; }
 
-.btn { display: inline-flex; align-items: center; gap: 18px; min-height: 56px; padding: 0 8px 0 22px; border: 0; border-radius: 10px; background: transparent; color: inherit; font-family: inherit; font-weight: 600; font-size: 13.5px; letter-spacing: 0.005em; position: relative; overflow: clip; cursor: pointer; transition: scale 0.15s; }
+.btn { display: inline-flex; align-items: center; gap: 18px; min-height: 56px; padding: 0 8px 0 22px; border: 0; border-radius: 10px; background: transparent; color: inherit; font-family: inherit; font-weight: 600; font-size: 13.5px; letter-spacing: 0.005em; position: relative; overflow: hidden; overflow: clip; cursor: pointer; transition: scale 0.15s; }
 .btn .fill { position: absolute; inset: 0; background: var(--brass); clip-path: inset(0 100% 0 0); transition: clip-path 0.6s var(--ease-shutter); }
 .btn:hover .fill { clip-path: inset(0 0 0 0); }
 .btn > *:not(.fill) { position: relative; }
@@ -254,7 +254,7 @@ body.ready .hero-name .mask span { animation: rise 1.2s var(--ease-rise) forward
 .hero-copy .role { font-size: clamp(30px, 3.35vw, 52px); font-weight: 770; letter-spacing: -0.042em; line-height: 1.03; }
 .hero-copy p { margin-top: 18px; color: color-mix(in srgb, var(--ink) 84%, transparent); max-width: 47ch; }
 .hero-copy .lead { opacity: 0; font-size: clamp(15.5px, 1.18vw, 17px); line-height: 1.55; }
-.hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; align-items: flex-start; }
 body.ready .hero-copy .lead { animation: fadein 0.9s ease 0.75s forwards; }
 body.ready .hero-copy .role { animation: fadein 0.9s ease 0.55s forwards; }
 body.ready .hero-cta { opacity: 0; animation: fadein 1s ease 1s forwards; }
@@ -764,4 +764,6 @@ dialog.devis h2 { font-size: clamp(32px, 4.4vw, 48px); line-height: 1.02; letter
   .hero-proof { gap: 8px 14px; }
   .hero-proof span { font-size: 12px; }
   .proj-grid { grid-template-columns: 1fr; }
+  .hero-cta { flex-direction: column; align-items: stretch; }
+  .hero-cta .btn { width: 100%; justify-content: space-between; }
 }
