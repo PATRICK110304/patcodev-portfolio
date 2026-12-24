@@ -350,6 +350,19 @@
       thumb: "public/ipc-espace-thumb.webp",
       alt: "Aperçu de l'espace apprenant IPC Impact CTRL",
       url: "https://app.impactctrl.com/"
+    },
+    {
+      frame: "08A",
+      title: "AppGest CI",
+      kind: "Web · Agence numérique",
+      role: "Développeur web",
+      client: "AppGest CI",
+      year: "2026",
+      tags: ["PHP", "MySQL", "JavaScript", "HTML5", "CSS3"],
+      shot: "public/appgest-shot.webp",
+      thumb: "public/appgest-thumb.webp",
+      alt: "Aperçu du site AppGest CI",
+      url: "https://appgest-ci.infinityfree.io/"
     }
   ];
 

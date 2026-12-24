@@ -19,6 +19,7 @@ HTML · CSS · JavaScript vanilla · polices Mona Sans et Chivo Mono.
 - [BEZOK BTP SARL](https://bezok-btp.vercel.app/) — vitrine, demande de devis et back-office.
 - [IPC Impact CTRL](https://impactctrl.com/) — site vitrine de l'agence de marketing digital.
 - [IPC Espace apprenant](https://app.impactctrl.com/) — PWA de suivi de parcours et de livrables.
+- [AppGest CI](https://appgest-ci.infinityfree.io/) — site vitrine et espace client PHP/MySQL pour une agence numérique.
 
 ## Compétences présentées
 
@@ -30,7 +31,6 @@ Logos SVG locaux dans `public/logos/` :
 
 ## Le labo
 
-- **AppGest CI** — site vitrine et espace client PHP/MySQL exécuté en local avec Docker, pas encore d'URL publique (capture dans `public/appgest-shot.webp`).
 - Portfolio PatrickDev, VITRINE — boutique 3D, APK-Guard.
 
 ## Lancer en local
