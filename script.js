@@ -704,30 +704,36 @@
     });
   }
 
-  // Slider photos
-  const track = $("#photoTrack");
-  const dotsWrap = $("#photoDots");
-  const prev = $("#photoPrev");
-  const next = $("#photoNext");
-  if (track && dotsWrap && prev && next) {
-    const slides = Array.from(track.children);
-    let index = 0;
-    const render = () => {
-      track.style.transform = `translateX(-${index * 100}%)`;
-      dotsWrap.querySelectorAll("button").forEach((d, i) => d.setAttribute("aria-current", i === index ? "true" : "false"));
+  // Cercle photos (défilement au survol)
+  const circle = $("#photoCircle");
+  if (circle) {
+    const items = Array.from(circle.querySelectorAll(".photo-circle-item"));
+    let idx = 0;
+    let timer = null;
+    const show = (i) => {
+      idx = (i + items.length) % items.length;
+      items.forEach((el, k) => el.classList.toggle("is-active", k === idx));
     };
-    slides.forEach((_, i) => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "photo-dot";
-      b.setAttribute("aria-label", `Aller à la photo ${i + 1}`);
-      b.addEventListener("click", () => { index = i; render(); });
-      dotsWrap.appendChild(b);
+    const play = () => {
+      if (timer || items.length < 2) return;
+      circle.classList.add("is-playing");
+      timer = setInterval(() => show(idx + 1), 1200);
+    };
+    const stop = () => {
+      clearInterval(timer);
+      timer = null;
+      circle.classList.remove("is-playing");
+    };
+    circle.addEventListener("mouseenter", play);
+    circle.addEventListener("mouseleave", stop);
+    circle.addEventListener("focusin", play);
+    circle.addEventListener("focusout", stop);
+    circle.addEventListener("click", () => { show(idx + 1); play(); });
+    circle.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === "Enter" || e.key === " ") { e.preventDefault(); show(idx + 1); play(); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); show(idx - 1); play(); }
     });
-    const go = (dir) => { index = (index + dir + slides.length) % slides.length; render(); };
-    prev.addEventListener("click", () => go(-1));
-    next.addEventListener("click", () => go(1));
-    render();
+    show(0);
   }
 
   $("#totop")?.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
