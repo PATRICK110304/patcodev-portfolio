@@ -5,7 +5,7 @@
   const SHOT = new URLSearchParams(location.search).has("shot");
   if (SHOT) {
     const s = document.createElement("style");
-    s.textContent = "html{scroll-behavior:auto!important}*,*::before,*::after{animation:none!important;transition:none!important}.mv-rev,.hero-copy .lead,.hero-copy .role,.hero-cta,.hero-meta{opacity:1!important;translate:0 0!important}.hero-name .mask span,.mask-w i{translate:0 0!important;opacity:1!important}.lens{display:none!important}html.shot .hero,html.shot .hero-stage{min-height:880px!important;height:880px!important}";
+    s.textContent = "html{scroll-behavior:auto!important}*,*::before,*::after{animation:none!important;transition:none!important}.mv-rev,.hero-copy .lead,.hero-copy .role,.hero-cta,.hero-meta{opacity:1!important;translate:0 0!important}.hero-name .mask span,.mask-w i{translate:0 0!important;opacity:1!important}.lens{display:none!important}@media(min-width:1100px){html.shot .hero,html.shot .hero-stage{min-height:880px!important;height:880px!important}}";
     document.head.appendChild(s);
     document.documentElement.classList.add("shot");
   }
@@ -13,41 +13,49 @@
   const loader = $("#loader");
   const ready = () => document.body.classList.add("ready");
   if (loader) {
-    let seen = SHOT || matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let seen = SHOT || reduceMotion;
     if (!seen) {
       try {
-        seen = sessionStorage.getItem("pd-done");
+        seen = localStorage.getItem("pd-intro-seen") === "1";
       } catch {}
     }
     const done = () => {
       if (loader.classList.contains("out")) return;
       loader.classList.add("out");
       ready();
-      document.removeEventListener("keydown", skip);
+      document.removeEventListener("keydown", onKey);
       setTimeout(() => loader.remove(), 1000);
     };
-    const skip = () => done();
+    const onKey = (e) => {
+      if (e.key === "Escape" || e.key === "Enter" || e.key === " ") {
+        if (e.key === " ") e.preventDefault();
+        done();
+      }
+    };
     if (seen) {
       loader.remove();
       ready();
     } else {
+      try {
+        localStorage.setItem("pd-intro-seen", "1");
+      } catch {}
       const counter = $(".count", loader);
+      const skipBtn = $("#loaderSkip");
       const t0 = performance.now();
       const DUR = 2200;
       const tick = (t) => {
-        if (!counter.isConnected) return;
+        if (!counter.isConnected || loader.classList.contains("out")) return;
         const p = Math.min(1, (t - t0) / DUR);
-        counter.textContent = String(3 - Math.floor(p * 3));
+        counter.textContent = String(Math.max(1, 3 - Math.floor(p * 3)));
         if (p < 1) requestAnimationFrame(tick);
         else done();
       };
       requestAnimationFrame(tick);
-      loader.addEventListener("click", skip);
-      document.addEventListener("keydown", skip);
+      loader.addEventListener("click", done);
+      document.addEventListener("keydown", onKey);
+      setTimeout(() => skipBtn?.focus({ preventScroll: true }), 60);
       setTimeout(done, 3800);
-      try {
-        sessionStorage.setItem("pd-done", "1");
-      } catch {}
     }
   } else ready();
 
@@ -262,68 +270,78 @@
   const projects = [
     {
       frame: "01A",
-      title: "Northline Commercial",
-      kind: "Web · Commercial",
-      role: "Front-end",
-      client: "Northline",
-      year: "2026",
-      tags: ["React", "Tailwind", "Vite", "Responsive"],
-      shot: "public/northline-shot.webp",
-      thumb: "public/northline-thumb.webp",
-      alt: "Aperçu du site Northline Commercial",
-      url: "https://northline-commercial-umber.vercel.app/"
-    },
-    {
-      frame: "02A",
-      title: "ZeroRang",
-      kind: "Web · Application",
-      role: "Développeur web",
-      client: "ZeroRang",
-      year: "2026",
-      tags: ["React", "Vite", "Supabase", "Netlify"],
-      shot: "public/zerorang-shot.webp",
-      thumb: "public/zerorang-thumb.webp",
-      alt: "Aperçu de l'application ZeroRang",
-      url: "https://zerorang.netlify.app/"
-    },
-    {
-      frame: "03A",
-      title: "Groupe Scolaire Farandole",
-      kind: "Web · Établissement scolaire",
-      role: "Développeur web",
-      client: "Groupe Scolaire Farandole",
-      year: "2026",
-      tags: ["Next.js", "Tailwind", "Prisma", "PostgreSQL"],
-      shot: "public/farandole-shot.webp",
-      thumb: "public/farandole-thumb.webp",
-      alt: "Aperçu du site du Groupe Scolaire Farandole",
-      url: "https://farandoleci.vercel.app/"
-    },
-    {
-      frame: "04A",
-      title: "Groupe Scolaire Madeleine-Daniélou",
-      kind: "Web · Établissement scolaire",
-      role: "Développeur web",
-      client: "GSMD Abidjan",
-      year: "2026",
-      tags: ["React 19", "Vite", "Supabase", "Express"],
-      shot: "public/madeleine-shot.webp",
-      thumb: "public/madeleine-thumb.webp",
-      alt: "Aperçu du site du Groupe Scolaire Madeleine-Daniélou",
-      url: "https://madeleinedanielou.vercel.app/"
-    },
-    {
-      frame: "05A",
       title: "BEZOK BTP SARL",
       kind: "Web · BTP",
       role: "Développeur full-stack",
       client: "BEZOK BTP",
       year: "2026",
       tags: ["Next.js 16", "TypeScript", "Supabase", "PostgreSQL", "Zod"],
+      need: "Refondre le site d'une entreprise de BTP à Abidjan pour présenter ses activités et recevoir des demandes de devis.",
+      done: "Site vitrine, demande de devis guidée et administration sécurisée : PostgreSQL avec RLS, authentification, journal des connexions et Turnstile. Déploiement sur Vercel.",
       shot: "public/bezok-shot.webp",
       thumb: "public/bezok-thumb.webp",
       alt: "Aperçu du site BEZOK BTP SARL",
       url: "https://bezok-btp.vercel.app/"
+    },
+    {
+      frame: "02A",
+      title: "Northline Commercial",
+      kind: "Web · Commercial",
+      role: "Front-end",
+      client: "Northline",
+      year: "2026",
+      tags: ["React", "Tailwind", "Vite", "Responsive"],
+      need: "Présenter les espaces immobiliers d'entreprise et faciliter la prise de contact.",
+      done: "Site vitrine bilingue, responsive et rapide, qui met les espaces et la prise de contact en avant.",
+      shot: "public/northline-shot.webp",
+      thumb: "public/northline-thumb.webp",
+      alt: "Aperçu du site Northline Commercial",
+      url: "https://northline-commercial-umber.vercel.app/"
+    },
+    {
+      frame: "03A",
+      title: "ZeroRang",
+      kind: "Web · Application",
+      role: "Développeur web",
+      client: "ZeroRang",
+      year: "2026",
+      tags: ["React", "Vite", "Supabase", "Netlify"],
+      need: "Digitaliser les inscriptions et le suivi de scolarité.",
+      done: "Application web avec dossier parent en ligne, traitement des inscriptions côté école, paiements et suivi public du dossier.",
+      shot: "public/zerorang-shot.webp",
+      thumb: "public/zerorang-thumb.webp",
+      alt: "Aperçu de l'application ZeroRang",
+      url: "https://zerorang.netlify.app/"
+    },
+    {
+      frame: "04A",
+      title: "Groupe Scolaire Farandole",
+      kind: "Web · Établissement scolaire",
+      role: "Développeur web",
+      client: "Groupe Scolaire Farandole",
+      year: "2026",
+      tags: ["Next.js", "Tailwind", "Prisma", "PostgreSQL"],
+      need: "Réaliser le site complet d'un groupe scolaire à Abidjan.",
+      done: "Visite virtuelle 360°, Web Radio des élèves, inscriptions en ligne avec suivi du dossier et administration sécurisée.",
+      shot: "public/farandole-shot.webp",
+      thumb: "public/farandole-thumb.webp",
+      alt: "Aperçu du site du Groupe Scolaire Farandole",
+      url: "https://farandoleci.vercel.app/"
+    },
+    {
+      frame: "05A",
+      title: "Groupe Scolaire Madeleine-Daniélou",
+      kind: "Web · Établissement scolaire",
+      role: "Développeur web",
+      client: "GSMD Abidjan",
+      year: "2026",
+      tags: ["React 19", "Vite", "Supabase", "Express"],
+      need: "Créer un site vitrine et un espace d'administration sécurisé pour l'établissement.",
+      done: "Galerie intelligente, pré-inscription, suppression des données de test et alertes de sécurité interactives.",
+      shot: "public/madeleine-shot.webp",
+      thumb: "public/madeleine-thumb.webp",
+      alt: "Aperçu du site du Groupe Scolaire Madeleine-Daniélou",
+      url: "https://madeleinedanielou.vercel.app/"
     },
     {
       frame: "06A",
@@ -333,6 +351,8 @@
       client: "IPC Impact CTRL",
       year: "2026",
       tags: ["HTML", "CSS", "JavaScript", "SEO", "Vercel"],
+      need: "Présenter l'agence et ses expertises en ligne.",
+      done: "Site vitrine avec sept expertises, pages services, cahier des charges en ligne et administration des contenus. Déployé sur impactctrl.com.",
       shot: "public/ipc-impact-shot.webp",
       thumb: "public/ipc-impact-thumb.webp",
       alt: "Aperçu du site IPC Impact CTRL",
@@ -346,6 +366,8 @@
       client: "IPC Impact CTRL",
       year: "2026",
       tags: ["React 19", "TypeScript", "Vite", "Supabase", "PWA"],
+      need: "Offrir aux apprenants un espace installable pour suivre leur parcours et déposer leurs livrables.",
+      done: "Application web installable (PWA) : parcours, étapes, dépôt de livrables, échanges, administration et suivi de progression.",
       shot: "public/ipc-espace-shot.webp",
       thumb: "public/ipc-espace-thumb.webp",
       alt: "Aperçu de l'espace apprenant IPC Impact CTRL",
@@ -359,6 +381,8 @@
       client: "AppGest CI",
       year: "2026",
       tags: ["PHP", "MySQL", "JavaScript", "HTML5", "CSS3"],
+      need: "Présenter les services d'une agence numérique à Abidjan et permettre à ses clients de commander en ligne.",
+      done: "Site vitrine et espace client : catalogue, demandes de devis, commandes, reçus et administration sécurisée avec double authentification. Projet d'équipe.",
       shot: "public/appgest-shot.webp",
       thumb: "public/appgest-thumb.webp",
       alt: "Aperçu du site AppGest CI",
@@ -422,6 +446,10 @@
       $("#frameTag").textContent = p.frame;
       $("#tagInside").textContent = p.frame;
       $("#frameKind").textContent = p.kind;
+      const workTitle = $("#workTitle");
+      if (workTitle) workTitle.textContent = p.title;
+      $("#metaNeed").textContent = p.need;
+      $("#metaDone").textContent = p.done;
       $("#metaRole").textContent = p.role;
       $("#metaClient").textContent = p.client;
       $("#metaYear").textContent = p.year;
@@ -638,6 +666,41 @@
     });
     addEventListener("resize", () => {
       if (innerWidth > 1099) setMenu(false);
+    });
+  }
+
+  const devisDialog = $("#devisDialog");
+  if (devisDialog && typeof devisDialog.showModal === "function") {
+    let devisTrigger = null;
+    const openDevis = (trigger) => {
+      devisTrigger = trigger || document.activeElement;
+      if (!devisDialog.open) {
+        devisDialog.showModal();
+        root.classList.add("modal-open");
+      }
+    };
+    const closeDevis = () => {
+      if (devisDialog.open) devisDialog.close();
+    };
+    $$("[data-devis]").forEach((btn) => btn.addEventListener("click", () => openDevis(btn)));
+    $$("[data-devis-close]", devisDialog).forEach((btn) => btn.addEventListener("click", closeDevis));
+    devisDialog.addEventListener("click", (e) => {
+      if (e.target !== devisDialog) return;
+      const r = devisDialog.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeDevis();
+    });
+    devisDialog.addEventListener("close", () => {
+      root.classList.remove("modal-open");
+      if (devisTrigger && typeof devisTrigger.focus === "function") devisTrigger.focus({ preventScroll: true });
+    });
+    $$("[data-devis-option]", devisDialog).forEach((link) => {
+      link.addEventListener("click", () => setTimeout(closeDevis, 60));
+    });
+  } else {
+    $$("[data-devis]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        location.href = "mailto:patrickndri120@gmail.com?subject=Demande%20de%20devis%20%E2%80%94%20site%20web%20pour%20mon%20entreprise";
+      });
     });
   }
 
