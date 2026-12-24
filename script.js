@@ -704,5 +704,31 @@
     });
   }
 
+  // Slider photos
+  const track = $("#photoTrack");
+  const dotsWrap = $("#photoDots");
+  const prev = $("#photoPrev");
+  const next = $("#photoNext");
+  if (track && dotsWrap && prev && next) {
+    const slides = Array.from(track.children);
+    let index = 0;
+    const render = () => {
+      track.style.transform = `translateX(-${index * 100}%)`;
+      dotsWrap.querySelectorAll("button").forEach((d, i) => d.setAttribute("aria-current", i === index ? "true" : "false"));
+    };
+    slides.forEach((_, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "photo-dot";
+      b.setAttribute("aria-label", `Aller à la photo ${i + 1}`);
+      b.addEventListener("click", () => { index = i; render(); });
+      dotsWrap.appendChild(b);
+    });
+    const go = (dir) => { index = (index + dir + slides.length) % slides.length; render(); };
+    prev.addEventListener("click", () => go(-1));
+    next.addEventListener("click", () => go(1));
+    render();
+  }
+
   $("#totop")?.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
 })();
